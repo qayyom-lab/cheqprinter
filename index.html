@@ -31,6 +31,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
+<link rel="preload" as="image" href="assets/dashboard.webp?rev=7" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Century Gothic is a system font (Windows / Office), so it cannot be embedded. Questrial is a free lookalike used only on devices that lack it. -->
@@ -80,6 +81,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;font-family:var(--font);color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
+picture{display:contents}
 a{color:var(--teal)}
 h1,h2,h3{font-family:var(--font);font-weight:700;line-height:1.2;margin:0 0 .5em;letter-spacing:-.01em}
 h2{font-size:clamp(1.6rem,3.4vw,2.2rem)}
@@ -270,7 +272,7 @@ footer .legal{max-width:60em;opacity:.85;margin-top:14px}
 <!-- Big logo bar (scrolls away) -->
 <div class="brandbar">
   <div class="wrap">
-    <a class="brand" href="#" aria-label="CheQ Printer home"><img src="assets/cheqprinter-logo.png?rev=5" alt="CheQ Printer - Print. Track. Control."></a>
+    <a class="brand" href="#" aria-label="CheQ Printer home"><img src="assets/cheqprinter-logo.png?rev=5" width="479" height="131" alt="CheQ Printer - Print. Track. Control."></a>
     <a class="mail" href="mailto:cheq@cheqprinter.com">cheq@cheqprinter.com</a>
   </div>
 </div>
@@ -278,7 +280,7 @@ footer .legal{max-width:60em;opacity:.85;margin-top:14px}
 <!-- Floating menu bar (stays on screen while scrolling) -->
 <header class="menubar" id="menubar">
   <div class="wrap">
-    <a class="mini" href="#" aria-label="Back to top"><img src="assets/cheqprinter-logo.png?rev=5" alt="CheQ Printer"></a>
+    <a class="mini" href="#" aria-label="Back to top"><img src="assets/cheqprinter-logo.png?rev=5" width="479" height="131" alt="CheQ Printer"></a>
     <nav aria-label="Main">
       <a href="#features">Features</a>
       <a href="#calibrator">Calibrator</a>
@@ -319,16 +321,16 @@ footer .legal{max-width:60em;opacity:.85;margin-top:14px}
         <div class="bar"><i></i><i></i><i></i><b id="frameTitle">CheQ Printer <em>Plus</em> &middot; Dashboard</b></div>
         <div class="slides">
           <figure class="slide active" data-ed="Plus" data-name="Dashboard" data-cap="Plus dashboard: see outstanding cheques, past-due amounts, PDC maturities and the cash each bank account needs, month by month.">
-            <img src="assets/dashboard.png?rev=7" alt="CheQ Printer Plus dashboard showing outstanding cheques, past due amounts, cash needed by month and maturity buckets" width="1600" height="869">
+            <picture><source srcset="assets/dashboard.webp?rev=7" type="image/webp"><img fetchpriority="high" decoding="async" src="assets/dashboard.png?rev=7" alt="CheQ Printer Plus dashboard showing outstanding cheques, past due amounts, cash needed by month and maturity buckets" width="1600" height="869"></picture>
           </figure>
           <figure class="slide" data-ed="Lite &amp; Plus" data-name="Calibrator" data-cap="Calibrator (Lite shown, Plus has it too): drag each field into place over your cheque, with a live preview.">
-            <img src="assets/media/shots/lite-02-calibrate-rulers.png" alt="CheQ Printer calibrator: drag and resize each field over the cheque with an alignment grid" width="1440" height="900" loading="lazy">
+            <picture><source srcset="assets/media/shots/lite-02-calibrate-rulers.webp" type="image/webp"><img src="assets/media/shots/lite-02-calibrate-rulers.png" alt="CheQ Printer calibrator: drag and resize each field over the cheque with an alignment grid" width="1440" height="900" loading="lazy" decoding="async"></picture>
           </figure>
           <figure class="slide" data-ed="Lite &amp; Plus" data-name="Print &amp; Issue" data-cap="Cheque print (Lite shown): type the payee and amount, the words are written for you, check the preview and print.">
-            <img src="assets/media/shots/lite-01-print.png" alt="CheQ Printer Lite cheque print screen with payee, amount, amount in words and a live cheque preview" width="1440" height="900" loading="lazy">
+            <picture><source srcset="assets/media/shots/lite-01-print.webp" type="image/webp"><img src="assets/media/shots/lite-01-print.png" alt="CheQ Printer Lite cheque print screen with payee, amount, amount in words and a live cheque preview" width="1440" height="900" loading="lazy" decoding="async"></picture>
           </figure>
           <figure class="slide" data-ed="Plus" data-name="Cheque Register" data-cap="Plus cheque register: browse records by date, with monthly totals shown per currency.">
-            <img src="assets/cheque-register.png?rev=7" alt="CheQ Printer Plus cheque register showing monthly totals by currency and date" width="1600" height="1211" loading="lazy">
+            <picture><source srcset="assets/cheque-register.webp?rev=7" type="image/webp"><img src="assets/cheque-register.png?rev=7" alt="CheQ Printer Plus cheque register showing monthly totals by currency and date" width="1600" height="1211" loading="lazy" decoding="async"></picture>
           </figure>
         </div>
       </div>
@@ -391,11 +393,11 @@ footer .legal{max-width:60em;opacity:.85;margin-top:14px}
     </div>
     <div class="stack">
       <figure class="shot">
-        <img src="assets/media/shots/lite-02-calibrate-rulers.png" alt="Lite calibration screen showing cheque fields and millimetre rulers" width="1440" height="900" loading="lazy">
+        <picture><source srcset="assets/media/shots/lite-02-calibrate-rulers.webp" type="image/webp"><img src="assets/media/shots/lite-02-calibrate-rulers.png" alt="Lite calibration screen showing cheque fields and millimetre rulers" width="1440" height="900" loading="lazy" decoding="async"></picture>
         <figcaption>Lite calibration view with millimetre rulers and adjustable fields.</figcaption>
       </figure>
       <figure class="shot">
-        <img src="assets/lite-profiles.png?rev=7" alt="Printer alignment screen with saved printer profiles, A4 preview, feed orientation, paper source and fine-tune offsets" width="1600" height="869" loading="lazy">
+        <picture><source srcset="assets/lite-profiles.webp?rev=7" type="image/webp"><img src="assets/lite-profiles.png?rev=7" alt="Printer alignment screen with saved printer profiles, A4 preview, feed orientation, paper source and fine-tune offsets" width="1600" height="869" loading="lazy" decoding="async"></picture>
         <figcaption>Printer alignment: one saved profile per printer, A4 preview, paper source and fine-tune offsets.</figcaption>
       </figure>
     </div>
@@ -546,49 +548,49 @@ footer .legal{max-width:60em;opacity:.85;margin-top:14px}
     </div>
     <div class="gallery">
       <figure class="big">
-        <a class="thumb" href="assets/dashboard.png?rev=7" target="_blank" rel="noopener"><img src="assets/dashboard.png?rev=7" alt="Plus dashboard with PDC maturity forecast and cash needed by month" loading="lazy"></a>
+        <a class="thumb" href="assets/dashboard.webp?rev=7" target="_blank" rel="noopener"><picture><source srcset="assets/dashboard.webp?rev=7" type="image/webp"><img src="assets/dashboard.png?rev=7" width="1600" height="869" alt="Plus dashboard with PDC maturity forecast and cash needed by month" loading="lazy" decoding="async"></picture></a>
         <span class="pill plus">Plus</span>
         <h3>PDC dashboard</h3>
         <p>See what is outstanding, what falls due and how much cash each bank account needs, per currency.</p>
       </figure>
       <figure>
-        <a class="thumb" href="assets/media/shots/lite-02-calibrate-rulers.png" target="_blank" rel="noopener"><img src="assets/media/shots/lite-02-calibrate-rulers.png" alt="Calibrator with draggable fields over the cheque" loading="lazy"></a>
+        <a class="thumb" href="assets/media/shots/lite-02-calibrate-rulers.webp" target="_blank" rel="noopener"><picture><source srcset="assets/media/shots/lite-02-calibrate-rulers.webp" type="image/webp"><img src="assets/media/shots/lite-02-calibrate-rulers.png" width="1440" height="900" alt="Calibrator with draggable fields over the cheque" loading="lazy" decoding="async"></picture></a>
         <span class="pill ">Lite &amp; Plus</span>
         <h3>Calibrator</h3>
         <p>Use the rulers to adjust field positions and compare the test sheet with your cheque. Lite shown.</p>
       </figure>
       <figure>
-        <a class="thumb" href="assets/media/shots/lite-01-print.png" target="_blank" rel="noopener"><img src="assets/media/shots/lite-01-print.png" alt="Cheque print screen with payee, amount in words and live preview" loading="lazy"></a>
+        <a class="thumb" href="assets/media/shots/lite-01-print.webp" target="_blank" rel="noopener"><picture><source srcset="assets/media/shots/lite-01-print.webp" type="image/webp"><img src="assets/media/shots/lite-01-print.png" width="1440" height="900" alt="Cheque print screen with payee, amount in words and live preview" loading="lazy" decoding="async"></picture></a>
         <span class="pill ">Lite &amp; Plus</span>
         <h3>Cheque print</h3>
         <p>Fill in the cheque, check the preview, then print. Lite shown.</p>
       </figure>
       <figure>
-        <a class="thumb" href="assets/lite-profiles.png?rev=7" target="_blank" rel="noopener"><img src="assets/lite-profiles.png?rev=7" alt="Printer alignment screen with saved printer profiles" loading="lazy"></a>
+        <a class="thumb" href="assets/lite-profiles.webp?rev=7" target="_blank" rel="noopener"><picture><source srcset="assets/lite-profiles.webp?rev=7" type="image/webp"><img src="assets/lite-profiles.png?rev=7" width="1600" height="869" alt="Printer alignment screen with saved printer profiles" loading="lazy" decoding="async"></picture></a>
         <span class="pill ">Lite &amp; Plus</span>
         <h3>Printer profiles</h3>
         <p>A saved alignment for every printer: paper source, orientation and fine-tune offsets.</p>
       </figure>
       <figure>
-        <a class="thumb" href="assets/media/shots/lite-04-alignment-test-sheet.png" target="_blank" rel="noopener"><img src="assets/media/shots/lite-04-alignment-test-sheet.png" alt="Calibration test sheet with ruler and crosshair marks over the cheque fields" loading="lazy"></a>
+        <a class="thumb" href="assets/media/shots/lite-04-alignment-test-sheet.webp" target="_blank" rel="noopener"><picture><source srcset="assets/media/shots/lite-04-alignment-test-sheet.webp" type="image/webp"><img src="assets/media/shots/lite-04-alignment-test-sheet.png" width="900" height="640" alt="Calibration test sheet with ruler and crosshair marks over the cheque fields" loading="lazy" decoding="async"></picture></a>
         <span class="pill ">Lite &amp; Plus</span>
         <h3>Calibration test sheet</h3>
         <p>Rulers help measure positions; red crosses mark the text-start point used in calibration.</p>
       </figure>
       <figure>
-        <a class="thumb" href="assets/cheque-register.png?rev=7" target="_blank" rel="noopener"><img src="assets/cheque-register.png?rev=7" alt="Plus cheque register calendar with monthly totals in several currencies" loading="lazy"></a>
+        <a class="thumb" href="assets/cheque-register.webp?rev=7" target="_blank" rel="noopener"><picture><source srcset="assets/cheque-register.webp?rev=7" type="image/webp"><img src="assets/cheque-register.png?rev=7" width="1600" height="1211" alt="Plus cheque register calendar with monthly totals in several currencies" loading="lazy" decoding="async"></picture></a>
         <span class="pill plus">Plus</span>
         <h3>Cheque register</h3>
         <p>Browse records by date, with monthly totals shown per currency.</p>
       </figure>
       <figure>
-        <a class="thumb" href="assets/installments.png?rev=7" target="_blank" rel="noopener"><img src="assets/installments.png?rev=7" alt="Plus installment calculator creating a post-dated cheque schedule" loading="lazy"></a>
+        <a class="thumb" href="assets/installments.webp?rev=7" target="_blank" rel="noopener"><picture><source srcset="assets/installments.webp?rev=7" type="image/webp"><img src="assets/installments.png?rev=7" width="1600" height="869" alt="Plus installment calculator creating a post-dated cheque schedule" loading="lazy" decoding="async"></picture></a>
         <span class="pill plus">Plus</span>
         <h3>Installment schedules</h3>
         <p>Split a contract amount into dated cheques, with the words written for each one.</p>
       </figure>
       <figure>
-        <a class="thumb" href="assets/cheque-books.png?rev=7" target="_blank" rel="noopener"><img src="assets/cheque-books.png?rev=7" alt="Plus cheque book view listing every leaf with its status" loading="lazy"></a>
+        <a class="thumb" href="assets/cheque-books.webp?rev=7" target="_blank" rel="noopener"><picture><source srcset="assets/cheque-books.webp?rev=7" type="image/webp"><img src="assets/cheque-books.png?rev=7" width="1600" height="869" alt="Plus cheque book view listing every leaf with its status" loading="lazy" decoding="async"></picture></a>
         <span class="pill plus">Plus</span>
         <h3>Cheque books &amp; leaves</h3>
         <p>Track every leaf: unused, draft, issued, printed, cleared, voided or spoilt.</p>
@@ -629,7 +631,7 @@ footer .legal{max-width:60em;opacity:.85;margin-top:14px}
         </div>
       </div>
       <figure class="shot" style="max-width:420px">
-        <img src="assets/media/shots/lite-05-backup-restore.png" alt="Lite Backup and Restore dialog showing Merge and Overwrite choices" width="1440" height="900" loading="lazy">
+        <picture><source srcset="assets/media/shots/lite-05-backup-restore.webp" type="image/webp"><img src="assets/media/shots/lite-05-backup-restore.png" alt="Lite Backup and Restore dialog showing Merge and Overwrite choices" width="1440" height="900" loading="lazy" decoding="async"></picture>
         <figcaption>Lite Backup &amp; Restore dialog with restore choices.</figcaption>
       </figure>
     </div>
@@ -675,7 +677,7 @@ footer .legal{max-width:60em;opacity:.85;margin-top:14px}
 
 <footer>
   <div class="wrap">
-    <img src="assets/cheqprinter-logo.png?rev=5" alt="CheQ Printer" style="height:44px;width:auto;filter:brightness(0) invert(1);margin-bottom:12px">
+    <img src="assets/cheqprinter-logo.png?rev=5" width="479" height="131" alt="CheQ Printer" style="height:44px;width:auto;filter:brightness(0) invert(1);margin-bottom:12px">
     <div>&copy; 2026 CheQ Printer &middot; Made in the UAE &middot; <a href="https://www.cheqprinter.com">www.cheqprinter.com</a> &middot; <a href="#">Back to top &uarr;</a></div>
     <div>Contact: <a href="mailto:cheq@cheqprinter.com">cheq@cheqprinter.com</a></div>
     <div>Downloads: <a href="downloads/cheqprinter-lite.html" download data-dl="lite" data-loc="footer">Lite</a> &middot; <a href="downloads/cheqprinter-plus.html" download data-dl="plus" data-loc="footer">Plus</a></div>
