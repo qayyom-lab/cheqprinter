@@ -223,6 +223,7 @@ footer .legal{max-width:60em;opacity:.85;margin-top:14px}
 .tbl td:not(:first-child),.tbl th:not(:first-child){text-align:left}
 .gcards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:26px 0}
 @media(max-width:720px){.gcards{grid-template-columns:1fr}}
+@media(min-width:721px){.gcards>.gcard:last-child:nth-child(odd){grid-column:1/-1}}
 .gcard{display:block;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .12s}
 .gcard:hover{transform:translateY(-2px);border-color:var(--teal)}
 .gcard h3{margin:.2em 0 .3em;font-size:1.15rem;color:var(--teal)}
