@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <!-- Security: the browser blocks every network connection from this file. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
+  <link rel="manifest" href="cheqprinter-lite.webmanifest">
+  <meta name="theme-color" content="#0f5a6b">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script>try{var t=localStorage.getItem("cheqlite_theme")||"default",h=document.documentElement,d=t==="dark"||(t==="system"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);h.classList.toggle("dark",d);h.classList.toggle("theme-brand",t==="default");}catch(e){}</script>
   <title>cheqprinter lite v1.7 - Align. Print. Done.</title>
@@ -3372,5 +3374,44 @@ function run(){if(started)return;started=true;const od=document.addEventListener
 })();
 </script>
 <script>/* Ask the browser not to clear saved data when disk space runs low */try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}</script>
+<script>/* Installable app: offline support and an Install button. Runs only when the app is opened from www.cheqprinter.com (or a local preview), never from a downloaded file. */
+(function(){
+  var p=location.protocol, h=location.hostname, ed=/plus/i.test(location.pathname)?'plus':'lite';
+  if(!('serviceWorker' in navigator)) return;
+  if(!(p==='https:' || (p==='http:' && (h==='localhost' || h==='127.0.0.1')))) return;
+  navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});
+  var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}}
+  function bar(id,html,buttons){
+    if(document.getElementById(id))return null;
+    var d=document.createElement('div');d.id=id;d.setAttribute('role','status');
+    d.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483000;max-width:min(640px,calc(100vw - 24px));background:#0f5a6b;color:#fff;font:14px/1.45 system-ui,Segoe UI,Arial,sans-serif;padding:12px 14px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.3);display:flex;gap:12px;align-items:center;flex-wrap:wrap';
+    var t=document.createElement('div');t.style.cssText='flex:1 1 260px';t.innerHTML=html;d.appendChild(t);
+    buttons.forEach(function(b){var x=document.createElement('button');x.type='button';x.textContent=b[0];
+      x.style.cssText='border:0;border-radius:999px;padding:7px 14px;font:600 13px system-ui,Segoe UI,Arial,sans-serif;cursor:pointer;'+(b[2]?'background:#fff;color:#0f5a6b':'background:transparent;color:#d6eef2;border:1px solid rgba(255,255,255,.5)');
+      x.onclick=function(){b[1]();d.remove();};d.appendChild(x);});
+    document.body.appendChild(d);return d;
+  }
+  /* Data note: the installed app keeps its own data, separate from a downloaded copy. */
+  function moveNote(){
+    if(store('cq_app_moveNote_'+ed))return;
+    bar('cqMoveNote','<b>This app keeps its own data.</b> Used the downloaded file before? In that copy, download a backup. Then open <b>Backup / Restore</b> here and load it.',[['Got it',function(){store('cq_app_moveNote_'+ed,'1');setTimeout(showInstall,300);},true]]);
+  }
+  var deferred=null;
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();deferred=e;showInstall();
+  });
+  function showInstall(){
+    if(!deferred||document.getElementById('cqMoveNote'))return;
+    if(store('cq_app_installLater_'+ed)>Date.now())return;
+    bar('cqInstall','<b>Install CheQ Printer '+(ed==='plus'?'Plus':'Lite')+' as an app.</b> It gets its own icon, opens in its own window and works offline.',[
+      ['Not now',function(){store('cq_app_installLater_'+ed,String(Date.now()+14*864e5));},false],
+      ['Install',function(){if(deferred){deferred.prompt();deferred=null;}},true]]);
+  }
+  window.addEventListener('appinstalled',function(){var b=document.getElementById('cqInstall');if(b)b.remove();});
+  function start(){ if(standalone) moveNote(); else setTimeout(moveNote,1500); }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();</script>
+
 </body>
 </html>
