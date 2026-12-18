@@ -11,6 +11,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;font-family:var(--font);color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
+picture{display:contents}
 a{color:var(--teal)}
 h1,h2,h3{font-family:var(--font);font-weight:700;line-height:1.2;margin:0 0 .5em;letter-spacing:-.01em}
 h2{font-size:clamp(1.6rem,3.4vw,2.2rem)}
