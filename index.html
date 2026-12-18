@@ -32,10 +32,8 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" as="image" href="assets/dashboard.webp?rev=7" type="image/webp" fetchpriority="high">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Century Gothic is a system font (Windows / Office), so it cannot be embedded. Questrial is a free lookalike used only on devices that lack it. -->
-<link href="https://fonts.googleapis.com/css2?family=Questrial&display=swap" rel="stylesheet">
+<!-- Century Gothic is a system font (Windows / Office). Questrial is a free lookalike, served from this site, used only on devices that lack it. -->
+<link rel="stylesheet" href="assets/fonts/questrial.css">
 
 <script type="application/ld+json">
 {
@@ -48,7 +46,26 @@
   "url": "https://www.cheqprinter.com/",
   "isAccessibleForFree": true,
   "featureList": "Cheque calibration, printer alignment profiles, test sheet, amount in words, built-in and custom currencies, offline use, beneficiary list, print history, backup and restore",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "AED" }
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "AED" },
+  "softwareVersion": "Lite 1.7, Plus 6.9",
+  "downloadUrl": "https://www.cheqprinter.com/downloads/cheqprinter-lite.html",
+  "fileSize": "1.6 MB",
+  "releaseNotes": "https://www.cheqprinter.com/changelog/",
+  "screenshot": "https://www.cheqprinter.com/assets/dashboard.png",
+  "publisher": { "@id": "https://www.cheqprinter.com/#org" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://www.cheqprinter.com/#org",
+  "name": "CheQ Printer",
+  "url": "https://www.cheqprinter.com/",
+  "logo": "https://www.cheqprinter.com/assets/cheqprinter-logo.png",
+  "email": "cheq@cheqprinter.com",
+  "areaServed": "AE",
+  "address": { "@type": "PostalAddress", "addressCountry": "AE" }
 }
 </script>
 <script type="application/ld+json">
@@ -60,6 +77,7 @@
     { "@type": "Question", "name": "Does it work with my bank's cheque?", "acceptedAnswer": { "@type": "Answer", "text": "The calibrator lets you adjust field positions for your cheque. Built-in layouts are starting points; print a test sheet and check with your bank before using a real cheque." } },
     { "@type": "Question", "name": "Can I use it outside the UAE?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The calibrator lets you adjust the layout for your cheque. You can choose your country and default currency, use built-in or custom currencies, and write amount words in English. Arabic amount words are off by default. Print a test sheet and check with your bank before using a real cheque. You can also type your own words in any language." } },
     { "@type": "Question", "name": "Does it work on Mac or only Windows?", "acceptedAnswer": { "@type": "Answer", "text": "CheQ Printer is a single HTML file that runs in a modern browser such as Chrome or Edge, so it works on Windows, macOS and Linux." } },
+    { "@type": "Question", "name": "Is it safe to open a downloaded HTML file?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. An HTML file opens in your browser's sandbox, the same protection every website gets: it cannot install anything, cannot read your other files, and needs no administrator rights. Both apps also carry a security rule that tells the browser to block every internet connection, so they cannot send data anywhere even by mistake. To check it yourself, open the app with Wi-Fi off, or compare the file with the SHA-256 checksum on this page." } },
     { "@type": "Question", "name": "Is my cheque data uploaded anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "No. There is no account and no cheque data is sent to a server. Records are stored in your browser on your computer." } },
     { "@type": "Question", "name": "Do I need an internet connection?", "acceptedAnswer": { "@type": "Answer", "text": "No. Once you have downloaded the file, Lite and Plus work fully offline. All styling, icons and fonts are inside the file, and the apps make no network calls and cheque data stays in your browser." } },
     { "@type": "Question", "name": "Can I save settings for more than one printer?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Save a separate alignment profile for each printer and switch between them in one click." } },
@@ -123,6 +141,14 @@ section[id]{scroll-margin-top:64px}
 .btn-primary:hover{background:var(--teal-2)}
 .btn-ghost{background:transparent;color:var(--teal)!important;border-color:var(--teal)}
 
+/* ---------- after-download help ---------- */
+.dlhelp{position:fixed;right:20px;bottom:20px;z-index:80;max-width:380px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 20px 50px rgba(13,59,71,.25);padding:20px 22px 14px}
+.dlhelp h3{font-size:1.05rem;margin-bottom:.4em;padding-right:24px}
+.dlhelp ol{margin:0 0 .6em;padding-left:1.2em;font-size:.92rem}
+.dlhelp li{margin:.2em 0}
+.dlhelp p{font-size:.85rem;margin:0}
+.dlhelp .dlx{position:absolute;top:8px;right:10px;border:0;background:none;font-size:1.5rem;line-height:1;cursor:pointer;color:var(--muted)}
+@media(max-width:520px){.dlhelp{left:12px;right:12px;bottom:12px;max-width:none}}
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;color:#fff;padding:60px 0 64px;background:linear-gradient(135deg,#0a2f3a 0%,#0f5a6b 58%,#17788b 100%)}
 .hero::before{content:"";position:absolute;right:-12%;bottom:-45%;width:70%;aspect-ratio:1;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 65%);pointer-events:none}
@@ -310,10 +336,10 @@ footer .legal{max-width:60em;opacity:.85;margin-top:14px}
         <li>Data stays in your browser</li>
       </ul>
       <div class="cta-row">
-        <a class="btn btn-light" href="#calibrator">See the calibrator</a>
+        <a class="btn btn-light" href="downloads/cheqprinter-lite.html" download data-dl="lite" data-loc="hero">Download Lite free &darr;</a>
         <a class="btn btn-outline-light" href="#editions">Compare Lite &amp; Plus</a>
       </div>
-      <p class="microcopy">Lite &amp; Plus &middot; both free, and we plan to keep them that way &middot; works on Windows, Mac and Linux with Chrome or Edge.</p>
+      <p class="microcopy">1.6 MB &middot; no install, no sign-up, no internet needed after download &middot; Lite &amp; Plus are both free &middot; Windows, Mac and Linux with Chrome or Edge &middot; <a href="#security" style="color:#fff">Is it safe?</a></p>
     </div>
 
     <div class="stage" id="stage">
@@ -351,7 +377,7 @@ footer .legal{max-width:60em;opacity:.85;margin-top:14px}
       <li>Adjust the layout to your cheque; confirm printed cheques with your bank</li>
       <li>Works fully offline, no account</li>
       <li>Cheque data stays on your computer</li>
-      <li>Test sheet to check alignment</li>
+      <li>Blocked from the internet by design</li>
     </ul>
   </div>
 </div>
@@ -469,8 +495,8 @@ footer .legal{max-width:60em;opacity:.85;margin-top:14px}
         </ul>
         <a class="btn btn-primary" href="downloads/cheqprinter-lite.html" download data-dl="lite" data-loc="edition_card">Download Lite &darr;</a>
         <div class="download-meta">
-          <p class="meta">Single HTML file &middot; 1.6 MB</p>
-          <p class="meta">Updated: 22 Nov 2026</p>
+          <p class="meta">Version 1.7 &middot; single HTML file &middot; 1.6 MB</p>
+          <p class="meta">Updated: 18 Dec 2026 &middot; <a href="changelog/">What's new</a></p>
         </div>
       </article>
       <article class="card">
@@ -493,16 +519,16 @@ footer .legal{max-width:60em;opacity:.85;margin-top:14px}
         </ul>
         <a class="btn btn-ghost" href="downloads/cheqprinter-plus.html" download data-dl="plus" data-loc="edition_card">Download Plus &darr;</a>
         <div class="download-meta">
-          <p class="meta">Single HTML file &middot; 3.0 MB</p>
-          <p class="meta">Updated: 22 Nov 2026</p>
+          <p class="meta">Version 6.9 &middot; single HTML file &middot; 3.0 MB</p>
+          <p class="meta">Updated: 18 Dec 2026 &middot; <a href="changelog/">What's new</a></p>
         </div>
       </article>
     </div>
     
     <details class="sha sha-main"><summary>SHA-256</summary>
       <p class="sha-help">Technical users can use these values to confirm a download is exactly the file published here.</p>
-      <p class="sha-line"><b>Lite</b> <code>f8d0e69f1c27c6447267e4f20011f8a9e788abfc941376bfb25e95ff13b0ba60</code></p>
-      <p class="sha-line"><b>Plus</b> <code>2eb5dbc1eb73043e65b38c371c9b3f8555c0a2ebdbd4131a39167849ca5581b6</code></p>
+      <p class="sha-line"><b>Lite</b> <code>46ee54dd57cab12c9b13cbbd5efb79e3d6f555f1a35768342aac93fd9eaf3475</code></p>
+      <p class="sha-line"><b>Plus</b> <code>cc2dfc472865f082606ca8d5edc3f8ce909f2d1777c87be30c98ecb95c0513d7</code></p>
       <p class="sha-help">On Windows run <code>certutil -hashfile cheqprinter-lite.html SHA256</code>. On Mac or Linux run <code>shasum -a 256 cheqprinter-lite.html</code>. If the result matches, the file is genuine.</p>
     </details>
     <p class="note"><b>Why is it free?</b> CheQ Printer is a passion project, built because printing cheques should not be a struggle. Lite and Plus are free, and we plan to keep them that way. In the future we may offer a separate advanced edition, for example a desktop version, for a fee. It would be optional and would not replace or limit these free editions.</p>
@@ -639,14 +665,33 @@ footer .legal{max-width:60em;opacity:.85;margin-top:14px}
   </div>
 </section>
 
+<!-- SECURITY -->
+<section class="block alt" id="security">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Is it safe to use a downloaded HTML file?</h2>
+      <p>Yes, and it is often safer than an installer. Here is why, and how you can check it yourself.</p>
+    </div>
+    <div class="features">
+      <div class="fcard"><h3>Runs in the browser sandbox</h3><p>The app opens in Chrome or Edge with the same protection every website gets. It cannot install anything, change Windows settings or read your other files, and it needs no administrator rights.</p></div>
+      <div class="fcard"><h3>Blocked from the internet</h3><p>Both apps carry a Content Security Policy that tells the browser to refuse every network connection. Cheque data cannot be sent anywhere, even by a bug.</p></div>
+      <div class="fcard"><h3>No account, no cloud</h3><p>There is nothing to sign up for and no server holding your data. Payees, amounts and account details stay in your browser on your computer.</p></div>
+      <div class="fcard"><h3>Check the file is genuine</h3><p>Each download has a published SHA-256 checksum. If your copy matches, it is exactly the file we published. <a href="#editions">See the checksums</a>.</p></div>
+      <div class="fcard"><h3>Check it yourself</h3><p>Turn off Wi-Fi and open the app: everything still works. Technical users can open the browser's developer tools (F12, Network tab) and see that no requests are made.</p></div>
+      <div class="fcard"><h3>Your part</h3><p>Keep regular backups off this PC, protect access to your computer, and only download the apps from www.cheqprinter.com. Read our <a href="privacy/">privacy policy</a>.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- FAQ -->
 <section class="block alt faq" id="faq">
   <div class="wrap" style="max-width:820px">
     <div class="sec-head"><h2>Frequently asked questions</h2></div>
     <details><summary>Is CheQ Printer really free?</summary><div class="ans">Yes. Lite and Plus are both free, and we plan to keep them that way. CheQ Printer is a passion project. In the future we may offer a separate advanced edition, for example a desktop version, for a fee; it would be optional and would not replace or limit these free editions.</div></details>
     <details><summary>Does it work with my bank's cheque?</summary><div class="ans">The calibrator lets you adjust field positions for your cheque. Built-in layouts, including named layouts for many UAE banks, are starting points. Print a test sheet and check with your bank before using a real cheque. Bank names are used for identification only.</div></details>
-    <details><summary>Can I use it outside the UAE?</summary><div class="ans">Yes. The calibrator lets you adjust the layout for your cheque. In Lite open Currencies &amp; defaults (in Plus: Settings, then Currency list) to choose your country and default currency. AED, SAR, USD, EUR, GBP, PKR and INR are pinned at the top, dozens more are included, and decimals follow the currency. Can't find yours? Add a custom currency with your own symbol or code. Amount in words is written in English or Arabic amount words are off by default. You can also type your own words in any language using Edit Words.</div></details>
+    <details><summary>Can I use it outside the UAE?</summary><div class="ans">Yes. The calibrator lets you adjust the layout for your cheque. In Lite open Currencies &amp; defaults (in Plus: Settings, then Currency list) to choose your country and default currency. AED, SAR, USD, EUR, GBP, PKR and INR are pinned at the top, dozens more are included, and decimals follow the currency. Can't find yours? Add a custom currency with your own symbol or code. Amount in words is written in English. Arabic amount words are available and off by default. You can also type your own words in any language using Edit Words.</div></details>
     <details><summary>Does it work on Mac, or only Windows?</summary><div class="ans">It is a single HTML file that runs in a modern browser, so it works on Windows, macOS and Linux. Chrome or Edge are recommended for printing.</div></details>
+    <details><summary>Is it safe to open a downloaded HTML file?</summary><div class="ans">Yes. An HTML file opens in your browser's sandbox, the same protection every website gets: it cannot install anything, cannot read your other files, and needs no administrator rights. Both apps also carry a security rule that tells the browser to block every internet connection, so they cannot send data anywhere even by mistake. To check it yourself, open the app with Wi-Fi off, or compare the file with the SHA-256 checksum on this page. <a href="#security">More about safety</a>.</div></details>
     <details><summary>Is my cheque data uploaded anywhere?</summary><div class="ans">No. There is no account and cheque data is not sent to any server. Everything is stored in your browser on your computer, which is why regular backups matter.</div></details>
     <details><summary>Does the Plus PIN lock encrypt my data?</summary><div class="ans">No. The optional PIN lock helps prevent casual use of the app interface, but it does not encrypt saved data or backup files. Protect access to your computer and keep backups secure.</div></details>
     <details><summary>Do I need an internet connection?</summary><div class="ans">Only to download the file. After that, Lite and Plus work fully offline: all styling, icons and fonts are inside the file, and the apps make no network calls and cheque data stays in your browser. You can open it with the internet disconnected.</div></details>
@@ -676,10 +721,23 @@ footer .legal{max-width:60em;opacity:.85;margin-top:14px}
 </section>
 </main>
 
+<div class="dlhelp" id="dlhelp" role="dialog" aria-labelledby="dlhelpTitle" hidden>
+  <button type="button" class="dlx" id="dlhelpClose" aria-label="Close">&times;</button>
+  <h3 id="dlhelpTitle">Your download has started</h3>
+  <ol>
+    <li>Find <b id="dlhelpFile">the file</b> in your Downloads folder.</li>
+    <li>Right-click it and choose <b>Open with</b> &rarr; <b>Chrome</b> or <b>Edge</b>.</li>
+    <li>Bookmark the page so you open the same file each time.</li>
+    <li>Print the <b>Alignment Test Sheet</b> on plain A4 before using a real cheque.</li>
+  </ol>
+  <p><a href="guides/first-print/">Step-by-step first print guide</a> &middot; <a href="#editions">Check the SHA-256</a></p>
+</div>
+
 <footer>
   <div class="wrap">
     <img src="assets/cheqprinter-logo.png?rev=5" width="479" height="131" alt="CheQ Printer" style="height:44px;width:auto;filter:brightness(0) invert(1);margin-bottom:12px">
     <div>&copy; 2026 CheQ Printer &middot; Made in the UAE &middot; <a href="https://www.cheqprinter.com">www.cheqprinter.com</a> &middot; <a href="#">Back to top &uarr;</a></div>
+    <div>Company: <a href="about/">About</a> &middot; <a href="privacy/">Privacy</a> &middot; <a href="terms/">Terms</a> &middot; <a href="changelog/">Changelog</a> &middot; <a href="#security">Is it safe?</a></div>
     <div>Contact: <a href="mailto:cheq@cheqprinter.com">cheq@cheqprinter.com</a></div>
     <div>Downloads: <a href="downloads/cheqprinter-lite.html" download data-dl="lite" data-loc="footer">Lite</a> &middot; <a href="downloads/cheqprinter-plus.html" download data-dl="plus" data-loc="footer">Plus</a></div>
     <div>Guides: <a href="guides/first-print/">First print</a> &middot; <a href="guides/printer-alignment-test-sheet/">Alignment &amp; test sheet</a> &middot; <a href="guides/lite-vs-plus/">Lite vs Plus</a> &middot; <a href="guides/pdc-tracking/">PDC tracking</a> &middot; <a href="guides/printer-problems/">Printer problems</a></div>
@@ -752,6 +810,20 @@ document.addEventListener('click',function(e){
   var ed=a.getAttribute('data-dl');
   gtag('event','download_'+ed,{edition:ed,file_name:(a.getAttribute('href')||'').split('/').pop(),link_location:a.getAttribute('data-loc')||'page'});
 });
+
+/* 4) After a download click, show what to do next */
+(function(){
+  var box=document.getElementById('dlhelp'); if(!box) return;
+  document.addEventListener('click',function(e){
+    var a=e.target.closest ? e.target.closest('a[data-dl]') : null;
+    if(!a) return;
+    document.getElementById('dlhelpFile').textContent=(a.getAttribute('href')||'').split('/').pop();
+    box.hidden=false;
+    document.getElementById('dlhelpClose').focus();
+  });
+  document.getElementById('dlhelpClose').addEventListener('click',function(){ box.hidden=true; });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') box.hidden=true; });
+})();
 </script>
 </body>
 </html>

@@ -2,6 +2,8 @@
 <html lang="en" class="h-full theme-brand" data-theme="default">
 <head>
   <meta charset="UTF-8">
+  <!-- Security: the browser blocks every network connection from this file. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script>try{var t=localStorage.getItem("cheqlite_theme")||"default",h=document.documentElement,d=t==="dark"||(t==="system"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);h.classList.toggle("dark",d);h.classList.toggle("theme-brand",t==="default");}catch(e){}</script>
   <title>cheqprinter lite v1.7 - Align. Print. Done.</title>
@@ -3369,5 +3371,6 @@ function run(){if(started)return;started=true;const od=document.addEventListener
 (async()=>{try{await init();}catch(e){mode='ls';revision=Number(real?.getItem(REV)||0);console.warn('IndexedDB unavailable; using local browser storage.',e);}if(document.readyState==='complete')run();else window.addEventListener('load',run);})();
 })();
 </script>
+<script>/* Ask the browser not to clear saved data when disk space runs low */try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}</script>
 </body>
 </html>
