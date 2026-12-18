@@ -1,0 +1,58 @@
+{
+  "id": "/downloads/cheqprinter-plus.html",
+  "name": "CheQ Printer Plus",
+  "short_name": "CheQ Plus",
+  "description": "Free offline cheque printing and PDC tracking: cheque register, PDC dashboard, cheque books, batch and installment cheques. Data stays on your computer.",
+  "start_url": "cheqprinter-plus.html",
+  "scope": "cheqprinter-plus.html",
+  "display": "standalone",
+  "background_color": "#fffdf8",
+  "theme_color": "#0f5a6b",
+  "categories": [
+    "business",
+    "finance",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "../assets/app-icons/app-plus-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../assets/app-icons/app-plus-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../assets/app-icons/app-plus-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "../assets/app-icons/app-plus-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "../assets/dashboard.webp",
+      "sizes": "1600x869",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "CheQ Printer Plus"
+    },
+    {
+      "src": "../assets/media/shots/plus-02-calibrate-rulers.webp",
+      "sizes": "2880x1800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Calibrate the layout to your cheque"
+    }
+  ]
+}

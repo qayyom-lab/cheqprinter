@@ -1,0 +1,58 @@
+{
+  "id": "/downloads/cheqprinter-lite.html",
+  "name": "CheQ Printer Lite",
+  "short_name": "CheQ Lite",
+  "description": "Free offline cheque printing: calibrate your cheque layout, align your printer, print and keep history. Data stays on your computer.",
+  "start_url": "cheqprinter-lite.html",
+  "scope": "cheqprinter-lite.html",
+  "display": "standalone",
+  "background_color": "#fffdf8",
+  "theme_color": "#0f5a6b",
+  "categories": [
+    "business",
+    "finance",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "../assets/app-icons/app-lite-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../assets/app-icons/app-lite-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../assets/app-icons/app-lite-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "../assets/app-icons/app-lite-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "../assets/media/shots/lite-01-print.webp",
+      "sizes": "2880x1800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "CheQ Printer Lite"
+    },
+    {
+      "src": "../assets/media/shots/lite-02-calibrate-rulers.webp",
+      "sizes": "2880x1800",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Calibrate the layout to your cheque"
+    }
+  ]
+}
